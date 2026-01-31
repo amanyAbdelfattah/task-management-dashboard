@@ -1,0 +1,40 @@
+<div class="modern-card" [class.overdue-style]="task.isOverdue">
+  <div class="card-top">
+    <span class="priority-label" [style.color]="task.priority | priorityColor">
+      {{ task.priority | uppercase }}
+    </span>
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="onEdit()">
+        <mat-icon>edit</mat-icon>
+        <span>Edit</span>
+      </button>
+      <button mat-menu-item (click)="onDelete()">
+        <mat-icon color="warn">delete</mat-icon>
+        <span>Delete</span>
+      </button>
+    </mat-menu>
+  </div>
+
+  <h3 class="task-title">{{ task.title }}</h3>
+  <p class="task-desc">{{ task.description }}</p>
+
+  <div class="card-meta">
+    <div class="date-info" [class.urgent]="task.isOverdue">
+      <mat-icon>{{ task.isOverdue ? 'report_problem' : 'calendar_today' }}</mat-icon>
+      <span>{{ task.isOverdue ? 'Overdue' : (task.dueDate | date:'mediumDate') }}</span>
+    </div>
+    <div class="category-tag">Backend</div>
+  </div>
+
+  <div class="card-footer">
+    <div class="user-info">
+      <div class="avatar-sm">{{ task.assignee.avatar }}</div>
+      <span class="handle">
+        {{ '@' }}{{ (task.assignee.name ? task.assignee.name.split(' ')[0] : (task.assignee ? task.assignee : 'Guest')) }}
+      </span>    
+    </div>
+  </div>
+</div>

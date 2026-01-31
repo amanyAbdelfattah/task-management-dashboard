@@ -1,0 +1,35 @@
+<div class="dashboard-wrapper">
+  <app-statistics-cards [stats]="stats()"></app-statistics-cards>
+<app-task-filters 
+    [currentFilter]="currentFilter()"
+    [selectedPriority]="selectedPriority()"
+    (filterChanged)="setFilter($event)" 
+    (searchChanged)="searchQuery.set($event)" 
+    (priorityChanged)="setPriority($event)"
+    (addTask)="openAddTaskDialog()">
+</app-task-filters>
+
+  <main class="main-layout">
+    <section class="kanban-grid" 
+             [style.grid-template-columns]="currentFilter() === 'All' ? 'repeat(3, 1fr)' : '1fr'">
+      @for (col of visibleColumns(); track col) {
+        <div class="kanban-column">
+          <div class="column-header">
+            <h2>{{ col }}</h2>
+            <span class="column-count">{{ getCount(col) }}</span>
+          </div>
+
+          <app-task-list 
+            [tasks]="getTasksByCol(col)"
+            (delete)="deleteTask($event)"
+            (edit)="openEditTaskDialog($event)">
+          </app-task-list>
+        </div>
+      }
+    </section>
+
+    <aside class="analytics-sidebar">
+      <app-task-analytics [tasks]="allTasks()"></app-task-analytics>
+    </aside>
+  </main>
+</div>

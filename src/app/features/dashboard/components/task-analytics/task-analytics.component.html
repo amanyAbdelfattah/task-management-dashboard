@@ -1,0 +1,10 @@
+<mat-card class="chart-card p-6 rounded-2xl bg-white border border-slate-200">
+      <h3 class="text-lg font-bold mb-6">Task Distribution</h3>
+      <div class="chart-container h-[300px] relative">
+        <canvas baseChart
+          [data]="pieChartData()"
+          [options]="pieChartOptions"
+          [type]="'pie'">
+        </canvas>
+      </div>
+    </mat-card>

@@ -1,0 +1,11 @@
+<div class="stats-container">
+  @for (item of stats(); track item.title) {
+    <app-stat-card
+      [title]="item.title"
+      [value]="item.value"
+      [trend]="item.change + ' ' + item.changeLabel"
+      [icon]="'assessment'"
+      [iconColor]="item.color"
+    ></app-stat-card>
+  }
+</div>

@@ -1,0 +1,42 @@
+.stat-card {
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+  padding: 16px;
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    mat-icon {
+      font-size: 24px;
+      height: 24px;
+      width: 24px;
+    }
+
+    mat-card-subtitle {
+      margin: 0;
+      font-weight: 600;
+      color: #64748b;
+    }
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 8px 0;
+    color: #1e293b;
+  }
+
+  .stat-trend {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ef4444;
+
+    &.positive {
+      color: #10b981;
+    }
+  }
+}

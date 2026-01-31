@@ -1,0 +1,18 @@
+.dialog-container { padding: 20px; min-width: 400px; }
+    form { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+    .dialog-container {
+  min-width: 430px;
+  
+  .full-width { width: 100%; }
+  
+  .row {
+    display: flex;
+    gap: 16px;
+    mat-form-field { flex: 1; }
+  }
+
+  .actions {
+    padding: 20px 0 0;
+  }
+}

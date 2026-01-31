@@ -1,0 +1,15 @@
+<mat-card class="stat-card">
+  <mat-card-header>
+    <div class="header-content">
+      <mat-icon [style.color]="iconColor">{{ icon }}</mat-icon>
+      <mat-card-subtitle>{{ title }}</mat-card-subtitle>
+    </div>
+  </mat-card-header>
+  
+  <mat-card-content>
+    <h2 class="stat-value">{{ value }}</h2>
+    <span class="stat-trend" [ngClass]="{'positive': trend.includes('+')}">
+      {{ trend }}
+    </span>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.dashboard-wrapper {
+  padding: 32px;
+
+  app-stats-grid {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  app-statistics-cards {
+    display: block;
+    width: 100%;
+  }
+
+  .main-layout {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  app-task-analytics {
+    display: block;
+    width: 350px;
+  }
+}
+
+.kanban-grid {
+  display: grid;
+  gap: 24px;
+}

@@ -1,0 +1,30 @@
+<section class="filter-section">
+    <div class="filter-pills">
+        @for (f of ['All', 'To Do', 'In Progress', 'Done']; track f) {
+        <button (click)="setFilter(f)" [class.active]="currentFilter() === f">
+            {{ f }}
+        </button>
+        }
+    </div>
+
+    <div class="spacer"></div>
+        <div class="extra-actions">
+            <div class="search-box">
+            <mat-icon>search</mat-icon>
+            <input type="text" placeholder="Search tasks..." (input)="onSearch($event)" />
+        </div>
+        <button type="button" class="priority-btn" [matMenuTriggerFor]="priorityMenu">
+            Priority: {{ selectedPriority() | titlecase }}
+            <mat-icon>expand_more</mat-icon>
+        </button>
+        <mat-menu #priorityMenu="matMenu">
+            <button mat-menu-item (click)="setPriority('all')">All</button>
+            <button mat-menu-item (click)="setPriority('high')">High</button>
+            <button mat-menu-item (click)="setPriority('medium')">Medium</button>
+            <button mat-menu-item (click)="setPriority('low')">Low</button>
+        </mat-menu>
+        <button class="add-task-btn" (click)="openAddTaskDialog()">
+            <mat-icon>add</mat-icon> New Task
+        </button>
+    </div>
+</section>
